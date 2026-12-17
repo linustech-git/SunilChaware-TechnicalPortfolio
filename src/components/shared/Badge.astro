@@ -1,4 +1,4 @@
----
+﻿---
 interface Props {
   label: string;
   tone?: "emerald" | "amber" | "neutral";
@@ -7,9 +7,9 @@ interface Props {
 const { label, tone = "neutral" } = Astro.props as Props;
 
 const tones = {
-  emerald: "border-cyan-300/40 bg-cyan-300/12 text-cyan-200",
-  amber: "border-amber-500/40 bg-amber-500/12 text-amber-500",
-  neutral: "border-white/10 bg-white/[0.028] text-zinc-100",
+  emerald: "border-yellow-300/40 bg-yellow-300/12 text-yellow-200",
+  amber: "border-yellow-500/40 bg-yellow-500/12 text-yellow-500",
+  neutral: "border-white/10 bg-white/[0.028] text-slate-100",
 };
 ---
 
