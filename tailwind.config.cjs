@@ -5,12 +5,12 @@ module.exports = {
     extend: {
       colors: {
         ink: "#2B2B30",
-        gold: "#B8780A",
+        gold: "#EAB308",
         cream: "#F5F2EB",
         yellow: {
-          300: "#F4A900",
-          400: "#F4A900",
-          500: "#E09B00",
+          300: "#FACC15",
+          400: "#FACC15",
+          500: "#EAB308",
         },
       },
       fontFamily: {

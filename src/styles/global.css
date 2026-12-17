@@ -150,7 +150,7 @@ body::after {
 }
 
 ::selection {
-  background: rgba(244,169,0, 0.35);
+  background: rgba(250,204,21, 0.35);
   color: #2b2b30;
 }
 
@@ -161,7 +161,7 @@ body::after {
   }
 
   .glass-card:hover {
-    box-shadow: 0 0 0 1px rgba(244,169,0,0.25), 0 12px 28px -12px rgba(43,43,48,0.2);
+    box-shadow: 0 0 0 1px rgba(250,204,21,0.25), 0 12px 28px -12px rgba(43,43,48,0.2);
   }
 
   .glass-card::before {
@@ -180,7 +180,7 @@ body::after {
     right: 1.25rem;
     top: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(244,169,0, 0.6), rgba(244,169,0, 0.2), transparent);
+    background: linear-gradient(90deg, transparent, rgba(250,204,21, 0.6), rgba(250,204,21, 0.2), transparent);
     opacity: 0.82;
   }
 
@@ -189,7 +189,7 @@ body::after {
   }
 
   .warning-accent {
-    box-shadow: inset 0 1px 0 rgba(244,169,0, 0.4);
+    box-shadow: inset 0 1px 0 rgba(250,204,21, 0.4);
   }
 
   .nav-link {
@@ -222,7 +222,7 @@ body::after {
 
   .step-dot-active {
     @apply bg-yellow-400;
-    box-shadow: 0 0 0 5px rgba(244,169,0, 0.15);
+    box-shadow: 0 0 0 5px rgba(250,204,21, 0.15);
   }
 
   .step-rail {
