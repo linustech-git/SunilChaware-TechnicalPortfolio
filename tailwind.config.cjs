@@ -4,24 +4,13 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        slate: {
-          800: "#1E293B",
-          950: "#020617",
-        },
-        amber: {
-          500: "#F59E0B",
-        },
-        cyan: {
-          300: "#67E8F9",
-          400: "#22D3EE",
-        },
-        emerald: {
-          400: "#34D399",
-          500: "#10B981",
-        },
-        zinc: {
-          100: "#F4F4F5",
-          400: "#A1A1AA",
+        ink: "#2B2B30",
+        gold: "#B8780A",
+        cream: "#F5F2EB",
+        yellow: {
+          300: "#F4A900",
+          400: "#F4A900",
+          500: "#E09B00",
         },
       },
       fontFamily: {
