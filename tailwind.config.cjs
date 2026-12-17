@@ -5,7 +5,9 @@ module.exports = {
     extend: {
       colors: {
         ink: "#2B2B30",
-        gold: "#EAB308",
+        gold: "#8A5A00",
+        sand: "#FFF8DC",
+        mist: "#E8ECF1",
         cream: "#F5F2EB",
         yellow: {
           300: "#FACC15",
