@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ── Keyframes ──────────────────────────────────────────────── */
+/* â”€â”€ Keyframes â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @keyframes aurora-drift {
   0%   { transform: translate(0, 0) scale(1); opacity: 0.55; }
   33%  { transform: translate(6%, 4%) scale(1.07); opacity: 0.7; }
@@ -41,7 +41,7 @@
   to   { background-position: 0 100%; }
 }
 
-/* ── Base ───────────────────────────────────────────────────── */
+/* â”€â”€ Base â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @layer base {
   h1,
   h2,
@@ -156,7 +156,7 @@ body::after {
 
 @layer components {
   .glass-card {
-    rounded-lg border border-black/10 bg-white shadow-sm shadow-stone-400/20;
+    @apply relative overflow-hidden rounded-lg border border-black/10 bg-white shadow-sm;
     transition: border-color 0.3s ease, box-shadow 0.3s ease;
   }
 
@@ -180,7 +180,7 @@ body::after {
     right: 1.25rem;
     top: 0;
     height: 1px;
-    rgba(244,169,0, 0.6), rgba(244,169,0, 0.2), transparent);
+    background: linear-gradient(90deg, transparent, rgba(244,169,0, 0.6), rgba(244,169,0, 0.2), transparent);
     opacity: 0.82;
   }
 
@@ -189,11 +189,11 @@ body::after {
   }
 
   .warning-accent {
-    box-shadow: inset 0 1px 0 rgba(250,204,21, 0.32);
+    box-shadow: inset 0 1px 0 rgba(244,169,0, 0.4);
   }
 
   .nav-link {
-    text-sm font-medium text-[#5f5f66] transition hover:border-black/10 hover:bg-black/5 hover:text-ink;
+    @apply rounded-lg border border-transparent px-3 py-2 text-sm font-medium text-[#5f5f66] transition hover:border-black/10 hover:bg-black/5 hover:text-ink;
   }
 
   .nav-link-active {
@@ -201,7 +201,7 @@ body::after {
   }
 
   .toc-link {
-    text-sm text-[#5f5f66] transition hover:border-black/10 hover:bg-black/5 hover:text-ink;
+    @apply block rounded-lg border border-transparent px-3 py-2 text-sm text-[#5f5f66] transition hover:border-black/10 hover:bg-black/5 hover:text-ink;
   }
 
   .toc-link-active {
@@ -209,7 +209,7 @@ body::after {
   }
 
   .step-link {
-    text-sm text-[#5f5f66] transition hover:bg-black/5 hover:text-ink;
+    @apply flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-[#5f5f66] transition hover:bg-black/5 hover:text-ink;
   }
 
   .step-link-active {
@@ -234,7 +234,7 @@ body::after {
   }
 
   .timeline-line {
-    w-px bg-black/10;
+    @apply absolute bottom-2 top-7 w-px bg-black/10;
     left: 1.30rem;
   }
 
@@ -273,7 +273,7 @@ body::after {
   }
 
   .terminal-window {
-    @apply relative overflow-hidden rounded-lg border border-yellow-300/15 bg-slate-950/80 p-5 shadow-2xl shadow-black/25;
+    @apply relative overflow-hidden rounded-lg border border-black/10 bg-[#2a2b2f] p-5 text-slate-200 shadow-sm;
   }
 
   .terminal-window::before {
@@ -285,62 +285,62 @@ body::after {
   }
 
   .typing-line {
-    @apply relative whitespace-nowrap font-mono text-sm text-yellow-200;
+    @apply relative whitespace-nowrap font-mono text-sm text-yellow-400;
   }
 
   .meta-label {
-    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-slate-500;
+    @apply font-mono text-[11px] uppercase tracking-[0.18em] text-[#75757c];
   }
 
   .content-prose h1,
   .content-prose h2,
   .content-prose h3 {
-    @apply text-slate-50;
+    @apply text-ink;
   }
 
   .content-prose p,
   .content-prose li {
-    @apply text-slate-300;
+    @apply text-[#44444b];
   }
 
   .content-prose code {
-    @apply rounded bg-white/10 px-1 py-0.5 font-mono text-yellow-200;
+    @apply rounded bg-black/10 px-1 py-0.5 font-mono text-gold;
   }
 
   .premium-kicker {
-    @apply font-mono text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-yellow-200/90;
+    @apply font-mono text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-gold;
   }
 
   .page-title {
-    @apply text-4xl font-semibold leading-tight text-slate-50 md:text-[2.85rem];
+    @apply text-4xl font-semibold leading-tight text-ink md:text-[2.85rem];
   }
 
   .hero-title {
-    @apply text-4xl font-semibold leading-tight text-slate-50 md:text-[3.45rem];
+    @apply text-4xl font-semibold leading-tight text-ink md:text-[3.45rem];
   }
 
   .section-title {
-    @apply text-2xl font-semibold leading-tight text-slate-50 md:text-[1.65rem];
+    @apply text-2xl font-semibold leading-tight text-ink md:text-[1.65rem];
   }
 
   .panel-title {
-    @apply text-lg font-semibold leading-tight text-slate-50;
+    @apply text-lg font-semibold leading-tight text-ink;
   }
 
   .summary-title {
-    @apply text-2xl font-semibold leading-tight text-slate-100;
+    @apply text-2xl font-semibold leading-tight text-ink;
   }
 
   .section-copy {
-    @apply max-w-3xl text-base leading-relaxed text-slate-300 md:text-[1.02rem];
+    @apply max-w-3xl
   }
 
   .premium-list {
-    @apply grid gap-3 text-base leading-relaxed text-slate-300 md:text-[1.02rem];
+    @apply grid gap-3 text-base leading-relaxed text-[#44444b] md:text-[1.02rem];
   }
 
   .premium-list li {
-    @apply rounded-lg border border-white/10 bg-white/[0.028] px-4 py-3;
+    @apply rounded-lg border border-black/10 bg-white px-4 py-3;
     transition: border-color 0.2s ease, background-color 0.2s ease;
   }
 
@@ -349,7 +349,7 @@ body::after {
     background-color: rgba(250,204,21,0.04);
   }
 
-  /* ── New premium utilities ───────────────────────────── */
+  /* â”€â”€ New premium utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 
   .status-dot {
     @apply inline-block h-2 w-2 rounded-full bg-yellow-400;
