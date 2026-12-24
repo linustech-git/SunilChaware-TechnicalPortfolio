@@ -2,8 +2,6 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import ExperienceTimeline from "../components/experience/ExperienceTimeline.astro";
 import { careerIntro, competencies, beforeEngineering } from "../data/career";
-
-const showPlaceholders = import.meta.env.DEV;
 ---
 
 <SiteLayout
@@ -26,9 +24,6 @@ const showPlaceholders = import.meta.env.DEV;
 		  <li class="rounded-xl border border-white/10 bg-[#0f1520] p-5">
 			<h3 class="font-sans text-base font-semibold text-white">{c.title}</h3>
 			<p class="mt-2 text-sm leading-relaxed text-slate-300">{c.evidence}</p>
-			{c.placeholder && showPlaceholders && (
-			  <p class="mt-2 text-xs text-red-300">Dev only: add a verified mentoring example.</p>
-			)}
 		  </li>
 		))}
 	  </ul>

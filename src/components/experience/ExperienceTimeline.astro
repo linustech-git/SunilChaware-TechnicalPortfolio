@@ -9,7 +9,6 @@ interface Props {
 
 const { roles = careerRoles, limit } = Astro.props as Props;
 const shown = limit ? roles.slice(0, limit) : roles;
-const showPlaceholders = import.meta.env.DEV;
 
 const groups = [
   { key: "responsibilities", label: "Responsibilities" },
@@ -64,13 +63,6 @@ const groups = [
 		<ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
 		  {r.stack.map((s) => <li class="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-slate-100">{s}</li>)}
 		</ul>
-
-		{showPlaceholders && r.placeholders.length > 0 && (
-		  <div class="mt-5 rounded-lg border border-dashed border-red-400/50 p-4 text-xs text-red-300">
-			<p class="font-semibold">Dev only: facts still needed</p>
-			<ul class="mt-1 list-disc pl-5">{r.placeholders.map((p) => <li>{p}</li>)}</ul>
-		  </div>
-		)}
 	  </article>
 	</li>
   ))}
