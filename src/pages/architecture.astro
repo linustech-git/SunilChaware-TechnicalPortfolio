@@ -1,0 +1,133 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import FlowDiagram from "../components/case-study/FlowDiagram.astro";
+import { topics, practicesIntro } from "../data/practices";
+
+const list = "list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-300";
+const label = "font-mono text-xs uppercase tracking-widest text-slate-400";
+---
+
+<SiteLayout
+  title="Architecture and engineering practices | Sunil Chaware"
+  description="How I approach distributed systems, microservices, event-driven design, APIs, databases, security, cloud delivery and LLM orchestration, with real examples and trade-offs."
+>
+  <div class="pb-20 pt-16">
+	<header class="max-w-3xl">
+	  <p class="font-mono text-xs uppercase tracking-[0.2em] text-yellow-400">Architecture and engineering practices</p>
+	  <h1 class="mt-3 font-sans text-3xl font-semibold tracking-tight text-white md:text-5xl">
+		Decisions and trade-offs behind production systems
+	  </h1>
+	  <p class="mt-4 text-slate-300">{practicesIntro}</p>
+	</header>
+
+	<div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_220px]">
+	  <div class="min-w-0 space-y-16">
+		<nav aria-label="Topics" class="flex flex-wrap gap-2 lg:hidden">
+		  {topics.map((t) => (
+			<a href={`#${t.id}`} class="rounded-full border border-white/15 px-3 py-1.5 text-xs text-slate-200 hover:border-yellow-400 hover:text-yellow-300">
+			  {t.title}
+			</a>
+		  ))}
+		</nav>
+
+		{topics.map((t, i) => (
+		  <article id={t.id} aria-labelledby={`${t.id}-title`} class="scroll-mt-24 border-t border-white/10 pt-10">
+			<div class="flex flex-wrap items-center gap-2">
+			  <span class="font-mono text-xs text-slate-400">{String(i + 1).padStart(2, "0")}</span>
+			  <span class="rounded-full border border-yellow-400/40 px-2.5 py-0.5 text-xs text-yellow-300">{t.basis}</span>
+			</div>
+			<h2 id={`${t.id}-title`} class="mt-3 font-sans text-2xl font-semibold tracking-tight text-white md:text-3xl">{t.title}</h2>
+
+			<h3 class={`${label} mt-6`}>Problem</h3>
+			<p class="mt-2 max-w-3xl leading-relaxed text-slate-300">{t.problem}</p>
+
+			<div class="mt-6">
+			  <FlowDiagram stages={t.stages} caption={t.caption} label={`${t.title} architecture diagram`} />
+			</div>
+
+			<div class="mt-8 grid gap-6 md:grid-cols-2">
+			  <section aria-labelledby={`${t.id}-components`}>
+				<h3 id={`${t.id}-components`} class={label}>Component responsibilities</h3>
+				<dl class="mt-3 space-y-3 text-sm">
+				  {t.components.map((c) => (
+					<div>
+					  <dt class="font-semibold text-white">{c.name}</dt>
+					  <dd class="text-slate-300">{c.responsibility}</dd>
+					</div>
+				  ))}
+				</dl>
+			  </section>
+			  <section aria-labelledby={`${t.id}-flow`}>
+				<h3 id={`${t.id}-flow`} class={label}>Data flow</h3>
+				<ol class="mt-3 list-decimal space-y-1.5 pl-5 text-sm leading-relaxed text-slate-300">
+				  {t.dataFlow.map((s) => <li>{s}</li>)}
+				</ol>
+			  </section>
+			</div>
+
+			<div class="mt-8 space-y-3">
+			  <details class="group rounded-lg border border-white/10 bg-[#0f1520] p-4" open>
+				<summary class="cursor-pointer list-none font-semibold text-white marker:hidden">
+				  <span class="mr-2 inline-block text-yellow-300 transition group-open:rotate-90" aria-hidden="true">&rsaquo;</span>Failure handling
+				</summary>
+				<ul class={`${list} mt-3`}>{t.failure.map((s) => <li>{s}</li>)}</ul>
+			  </details>
+			  <details class="group rounded-lg border border-white/10 bg-[#0f1520] p-4">
+				<summary class="cursor-pointer list-none font-semibold text-white marker:hidden">
+				  <span class="mr-2 inline-block text-yellow-300 transition group-open:rotate-90" aria-hidden="true">&rsaquo;</span>Scalability considerations
+				</summary>
+				<ul class={`${list} mt-3`}>{t.scalability.map((s) => <li>{s}</li>)}</ul>
+			  </details>
+			  <details class="group rounded-lg border border-white/10 bg-[#0f1520] p-4">
+				<summary class="cursor-pointer list-none font-semibold text-white marker:hidden">
+				  <span class="mr-2 inline-block text-yellow-300 transition group-open:rotate-90" aria-hidden="true">&rsaquo;</span>Security considerations
+				</summary>
+				<ul class={`${list} mt-3`}>{t.security.map((s) => <li>{s}</li>)}</ul>
+			  </details>
+			  <details class="group rounded-lg border border-white/10 bg-[#0f1520] p-4" open>
+				<summary class="cursor-pointer list-none font-semibold text-white marker:hidden">
+				  <span class="mr-2 inline-block text-yellow-300 transition group-open:rotate-90" aria-hidden="true">&rsaquo;</span>Architectural trade-offs
+				</summary>
+				<ul class={`${list} mt-3`}>{t.tradeoffs.map((s) => <li>{s}</li>)}</ul>
+			  </details>
+			</div>
+
+			<h3 class={`${label} mt-8`}>Relevant technologies</h3>
+			<ul class="mt-3 flex flex-wrap gap-2" aria-label="Technologies">
+			  {t.technologies.map((x) => <li class="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-slate-100">{x}</li>)}
+			</ul>
+
+			<h3 class={`${label} mt-8`}>Examples from my work</h3>
+			<div class="mt-3 grid gap-4 md:grid-cols-2">
+			  {t.examples.map((e) => (
+				<div class="rounded-xl border border-white/10 bg-[#0f1520] p-5">
+				  <p class="font-mono text-xs uppercase tracking-widest text-yellow-400">{e.kind}</p>
+				  <h4 class="mt-2 font-sans text-base font-semibold text-white">{e.name}</h4>
+				  <div class="mt-2 space-y-2 text-sm leading-relaxed text-slate-300">
+					{e.text.map((p) => <p>{p}</p>)}
+				  </div>
+				  {e.href && (
+					<a href={e.href} class="mt-3 inline-block text-sm font-medium text-yellow-300 hover:underline">
+					  {e.hrefLabel ?? "Read more"}<span aria-hidden="true"> &rarr;</span>
+					</a>
+				  )}
+				</div>
+			  ))}
+			</div>
+		  </article>
+		))}
+	  </div>
+
+	  <aside class="hidden lg:block">
+		<nav aria-label="On this page" class="sticky top-24 text-sm">
+		  <p class={label}>Topics</p>
+		  <ul class="mt-3 space-y-1.5 border-l border-white/10 pl-3">
+			{topics.map((t) => (
+			  <li><a href={`#${t.id}`} class="text-slate-400 hover:text-yellow-300">{t.title}</a></li>
+			))}
+		  </ul>
+		</nav>
+	  </aside>
+	</div>
+  </div>
+</SiteLayout>

@@ -1,0 +1,77 @@
+---
+import { careerRoles, type CareerRole } from "../../data/career";
+
+interface Props {
+  roles?: CareerRole[];
+  /** Show only the first N roles. */
+  limit?: number;
+}
+
+const { roles = careerRoles, limit } = Astro.props as Props;
+const shown = limit ? roles.slice(0, limit) : roles;
+const showPlaceholders = import.meta.env.DEV;
+
+const groups = [
+  { key: "responsibilities", label: "Responsibilities" },
+  { key: "contributions", label: "Technical contributions" },
+  { key: "architecture", label: "Architecture ownership" },
+  { key: "leadership", label: "Team leadership" },
+] as const;
+---
+
+<ol class="relative space-y-8 border-l border-white/15 pl-6 md:pl-8">
+  {shown.map((r) => (
+	<li class="relative">
+	  <span
+		class={`absolute -left-[1.95rem] top-2 h-3 w-3 rounded-full border-2 md:-left-[2.45rem] ${r.current ? "border-yellow-400 bg-yellow-400" : "border-slate-500 bg-[#0b0f14]"}`}
+		aria-hidden="true"
+	  ></span>
+	  <article class="rounded-xl border border-white/10 bg-[#0f1520] p-6" aria-labelledby={`${r.id}-title`}>
+		<header>
+		  <div class="flex flex-wrap items-center gap-2">
+			<p class="font-mono text-xs text-slate-400">{r.period}</p>
+			{r.current && <span class="rounded-full border border-yellow-400/40 px-2 py-0.5 text-xs text-yellow-300">Current</span>}
+			{r.kind === "Personal project" && (
+			  <span class="rounded-full border border-white/20 px-2 py-0.5 text-xs text-slate-300">Personal project</span>
+			)}
+		  </div>
+		  <h3 id={`${r.id}-title`} class="mt-2 font-sans text-xl font-semibold text-white">{r.designation}</h3>
+		  <p class="mt-1 text-sm font-medium text-yellow-300">{r.organization}</p>
+		  <p class="mt-2 text-sm text-slate-400"><span class="font-mono text-xs uppercase tracking-widest">Domain </span>{r.domain}</p>
+		  <p class="mt-3 max-w-3xl leading-relaxed text-slate-200">{r.summary}</p>
+		</header>
+
+		{r.outcomes.length > 0 && (
+		  <div class="mt-5 rounded-lg border border-yellow-400/25 bg-yellow-400/5 p-4">
+			<h4 class="font-mono text-xs uppercase tracking-widest text-yellow-400">Engineering outcomes</h4>
+			<ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-100">
+			  {r.outcomes.map((o) => <li>{o}</li>)}
+			</ul>
+		  </div>
+		)}
+
+		<div class="mt-5 grid gap-5 md:grid-cols-2">
+		  {groups.map((g) => r[g.key].length > 0 && (
+			<section aria-labelledby={`${r.id}-${g.key}`}>
+			  <h4 id={`${r.id}-${g.key}`} class="font-mono text-xs uppercase tracking-widest text-slate-400">{g.label}</h4>
+			  <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-300">
+				{r[g.key].map((x) => <li>{x}</li>)}
+			  </ul>
+			</section>
+		  ))}
+		</div>
+
+		<ul class="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
+		  {r.stack.map((s) => <li class="rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-slate-100">{s}</li>)}
+		</ul>
+
+		{showPlaceholders && r.placeholders.length > 0 && (
+		  <div class="mt-5 rounded-lg border border-dashed border-red-400/50 p-4 text-xs text-red-300">
+			<p class="font-semibold">Dev only: facts still needed</p>
+			<ul class="mt-1 list-disc pl-5">{r.placeholders.map((p) => <li>{p}</li>)}</ul>
+		  </div>
+		)}
+	  </article>
+	</li>
+  ))}
+</ol>

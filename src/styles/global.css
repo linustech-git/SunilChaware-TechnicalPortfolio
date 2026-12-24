@@ -359,7 +359,7 @@ body::after {
     background-color: rgba(250,204,21,0.04);
   }
 
-  /* â”€â”€ New premium utilities â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* â”€â”€ New premium utilities  */
 
   .status-dot {
     @apply inline-block h-2 w-2 rounded-full bg-yellow-400;

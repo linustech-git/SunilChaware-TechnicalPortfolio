@@ -1,0 +1,159 @@
+---
+import "../styles/global.css";
+import { site, links } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = site.title, description = site.description } = Astro.props as Props;
+const path = Astro.url.pathname === "/" ? "/" : Astro.url.pathname.replace(/\/+$/, "");
+const canonical = new URL(path, site.url).toString();
+const ogImage = new URL(site.ogImage, site.url).toString();
+const ogImageAlt = `${site.name}, ${site.jobTitle}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${site.url}/#person`,
+      name: site.name,
+      jobTitle: "Senior Software Engineer and Technical Lead",
+      description: site.description,
+      url: site.url,
+      image: ogImage,
+      email: `mailto:${links.email}`,
+      address: { "@type": "PostalAddress", addressLocality: "Pune", addressCountry: "IN" },
+      knowsAbout: [".NET", "C#", "Distributed systems", "Microservices", "Angular", "React", "SQL Server", "PostgreSQL", "Azure"],
+      sameAs: [links.linkedin, links.github, links.medium],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: `${site.name} Portfolio`,
+      inLanguage: "en",
+      publisher: { "@id": `${site.url}/#person` },
+    },
+  ],
+};
+
+const nav = [
+  { label: "Strengths", href: "/#strengths" },
+  { label: "Case studies", href: "/#case-studies" },
+  { label: "Experience", href: "/experience" },
+  { label: "Architecture", href: "/architecture" },
+  { label: "Expertise", href: "/#expertise" },
+  { label: "Writing", href: "/#writing" },
+  { label: "Contact", href: "/#contact" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>{title}</title>
+	<meta name="description" content={description} />
+	<link rel="canonical" href={canonical} />
+	<meta name="robots" content="index, follow, max-image-preview:large" />
+	<meta name="author" content={site.name} />
+	<link rel="sitemap" href="/sitemap.xml" />
+	<meta property="og:type" content="website" />
+	<meta property="og:site_name" content={site.name} />
+	<meta property="og:locale" content="en_US" />
+	<meta property="og:title" content={title} />
+	<meta property="og:description" content={description} />
+	<meta property="og:url" content={canonical} />
+	<meta property="og:image" content={ogImage} />
+	<meta property="og:image:alt" content={ogImageAlt} />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="twitter:title" content={title} />
+	<meta name="twitter:description" content={description} />
+	<meta name="twitter:image" content={ogImage} />
+	<meta name="twitter:image:alt" content={ogImageAlt} />
+	<meta name="theme-color" content="#0b0f14" />
+	<link rel="icon" type="image/png" href="/favicon.png" />
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+	<link
+	  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+	  rel="stylesheet"
+	/>
+	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+	<style is:global>
+	  body.site-dark {
+		background: #0b0f14;
+		color: #cbd5e1;
+	  }
+	  body.site-dark :focus-visible {
+		outline: 2px solid #facc15;
+		outline-offset: 3px;
+	  }
+	  @keyframes rise-in {
+		from { opacity: 0; transform: translateY(10px); }
+		to { opacity: 1; transform: none; }
+	  }
+	  .rise-in { animation: rise-in 0.6s ease-out both; }
+	  .rise-in-2 { animation-delay: 0.12s; }
+	  .rise-in-3 { animation-delay: 0.24s; }
+	  @media (prefers-reduced-motion: reduce) {
+		.rise-in { animation: none; }
+		html { scroll-behavior: auto; }
+	  }
+	  html { scroll-behavior: smooth; }
+	</style>
+  </head>
+  <body class="site-dark min-h-screen font-sans antialiased">
+	<a
+	  href="#main"
+	  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-yellow-400 focus:px-4 focus:py-2 focus:font-semibold focus:text-[#0b0f14]"
+	>
+	  Skip to content
+	</a>
+	<header class="sticky top-0 z-30 border-b border-white/10 bg-[#0b0f14]/90 backdrop-blur">
+	  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
+		<a href="/" class="font-semibold tracking-tight text-white hover:text-yellow-300">
+		  Sunil Chaware
+		</a>
+		<nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
+		  {nav.map((item) => (
+			<a href={item.href} class="rounded-md px-3 py-2 text-sm text-slate-300 transition hover:text-yellow-300">
+			  {item.label}
+			</a>
+		  ))}
+		</nav>
+		<details class="relative md:hidden">
+		  <summary class="flex h-10 cursor-pointer list-none items-center rounded-lg border border-white/20 px-3 text-sm text-slate-100">
+			Menu
+		  </summary>
+		  <nav aria-label="Mobile" class="absolute right-0 mt-2 w-48 rounded-lg border border-white/10 bg-[#111823] p-2 shadow-xl">
+			{nav.map((item) => (
+			  <a href={item.href} class="block rounded-md px-3 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-yellow-300">
+				{item.label}
+			  </a>
+			))}
+		  </nav>
+		</details>
+	  </div>
+	</header>
+
+	<main id="main" class="mx-auto max-w-6xl px-5 md:px-8">
+	  <slot />
+	</main>
+
+	<footer class="border-t border-white/10">
+	  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-slate-400 md:px-8">
+		<p>&copy; {new Date().getFullYear()} {site.name}</p>
+		<nav aria-label="More pages" class="flex gap-4">
+		  <a href="/workspace" class="hover:text-yellow-300">Workspace</a>
+		  <a href="/lab" class="hover:text-yellow-300">Lab</a>
+		  <a href="/archive" class="hover:text-yellow-300">Archive</a>
+		</nav>
+	  </div>
+	</footer>
+  </body>
+</html>

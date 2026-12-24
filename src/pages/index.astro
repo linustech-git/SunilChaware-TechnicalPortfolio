@@ -1,292 +1,206 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Section from "../components/shared/Section.astro";
 import Button from "../components/shared/Button.astro";
+import { site, links } from "../data/site";
+import { caseStudies } from "../data/caseStudies";
+import CaseStudyCard from "../components/case-study/CaseStudyCard.astro";
+import { roles } from "../data/experience";
+import { skillGroups } from "../data/expertise";
+import { articles } from "../data/writing";
 
-const toc = [
-  { label: "About", href: "#about" },
-  { label: "What I Optimize For", href: "#optimize-for" },
-  { label: "Technical Skills", href: "#technical-skills" },
-  { label: "Contact", href: "#contact" },
+const strengths = [
+  {
+    title: "Architecture and system design",
+    body: "Contributed to system architecture for enterprise SaaS modules and led the architecture of a legacy-to-next-generation data extraction pipeline.",
+  },
+  {
+    title: "Reliable backend and APIs",
+    body: "Own API structure and database schema design for assigned modules, with C#, .NET, SQL Server and PostgreSQL.",
+  },
+  {
+    title: "Performance and data-intensive workloads",
+    body: "Query optimization on critical features, and a dedicated microservice with multithreading for a performance-sensitive engine.",
+  },
+  {
+    title: "Security",
+    body: "Implemented role-based access control, MFA and SSO in an enterprise SaaS platform.",
+  },
+  {
+    title: "Technical leadership",
+    body: "Lead sprint planning, retrospectives and release scheduling, and take part in architecture discussions and code reviews.",
+  },
+  {
+    title: "Product ownership",
+    body: "Architect, developer and product owner of Numerinus, from a .NET library to licensing, payments and an AI support agent.",
+  },
 ];
 
-const skillGroups = [
-  {
-    label: "Frontend",
-    bg: "/images/skills/frontend.svg",
-    items: ["React", "Angular", "JavaScript", "TypeScript", "Astro"],
-  },
-  {
-    label: "Backend",
-    bg: "/images/skills/backend.svg",
-    items: ["C#", ".NET Core", "Web API", "Minimum APIs", "LINQ", "Dapper", "Entity Framework"],
-  },
-  {
-    label: "Database",
-    bg: "/images/skills/database.svg",
-    items: ["SQL Server", "Evolve DB", "PostgreSQL"],
-  },
-  {
-    label: "Cloud & DevOps",
-    bg: "/images/skills/cloud-devops.svg",
-    items: [
-      "Azure DevOps",
-      "Azure Portal (AZ-900 certified)",
-      "CI/CD Pipelines",
-      "Kiuwan",
-      "Docker",
-      "Kubernetes",
-      "Railway",
-      "Github Actions",
-    ],
-  },
-  {
-    label: "Architecture",
-    bg: "/images/skills/architecture.svg",
-    items: ["Microservices", "REST APIs", "Event-Driven Architecture", "CQRS", "Design Patterns"],
-  },
-  {
-    label: "Artificial intelligence",
-    bg: "/images/skills/ai.svg",
-    items: ["AI agent integration", "RAG", "MCP", "Langchain", "Langgraph", "Langsmith"],
-  },
-  {
-    label: "Security",
-    bg: "/images/skills/security.svg",
-    items: ["SSO", "MFA", "Machine fingerprinting", "RBAC", "OAuth 2.0", "Rate Limiting"],
-  },
-  {
-    label: "Tools",
-    bg: "/images/skills/tools.svg",
-    items: [
-      "VS Code",
-      "Visual Studio",
-      "Cursor",
-      "Postman",
-      "Swagger",
-      "Git",
-      "GitHub Copilot",
-      "Azure Function",
-      "Service Bus",
-      "Event Hub",
-    ],
-  },
-];
+const highlights = roles.slice(0, 3);
+const latest = articles.slice(0, 3);
+const expertiseGroups = skillGroups.filter((g) =>
+  ["Backend Engineering", "Frontend Engineering", "Data Engineering", "Cloud and DevOps", "Architecture", "AI Engineering", "Security", "Engineering Practices"].includes(g.title)
+);
 ---
 
-<MainLayout
-  title="Sunil Chaware - Technical Portfolio"
-  description="About Sunil Chaware: full stack software consultant, product builder, and lifelong learner."
-  toc={toc}
->
-  <section id="about" class="glass-card fade-up p-7 md:p-10">
-    <div class="grid gap-9 xl:grid-cols-[minmax(0,1fr)_320px] xl:items-start">
-      <div>
-        <p class="premium-kicker">About Sunil</p>
-        <h1 class="page-title mt-4 max-w-4xl">
-          I design and build systems where deep engineering meets practical value.
-        </h1>
-
-        <div class="mt-6 max-w-2xl space-y-5 text-base leading-relaxed text-[#5f5f66] md:text-[1.02rem]" style="text-align: justify;">
-          <p>
-            I am Sunil, a full stack software consultant focused on building production-ready systems where deep engineering
-            meets practical value. My work spans end-to-end system design, repository setup, code quality, database decisions,
-            and cross-domain architecture.
-          </p>
-
-          <p>
-            I work with distributed systems, event-driven architecture, .NET, Angular, SQL Server, PostgreSQL, and Azure
-            services including Functions, Service Bus, and Event Hub. Alongside development, I focus on authentication,
-            security, rate limiting, reliability, and the operational details that make software ready for real users.
-          </p>
-
-          <p>
-            Beyond code, I mentor developers, coordinate across teams, and help move delivery from ambiguity to completion.
-            I am also building Numerinus, a high-performance .NET finance library, shaped by product thinking, performance,
-            API ergonomics, security, scalability, and long-term maintainability.
-          </p>
-        </div>
-
-        <div class="mt-8 flex flex-wrap gap-3">
-          <Button href="/workspace" label="Workspace" className="w-40" />
-          <Button
-            href="https://www.linkedin.com/in/sunil-chaware-9035a646/"
-            label="LinkedIn"
-            variant="ghost"
-            newTab={true}
-            icon="linkedin"
-            className="w-40"
-          />
-          <Button
-            href="https://github.com/linustech-git"
-            label="GitHub"
-            variant="ghost"
-            newTab={true}
-            icon="github"
-            className="w-40"
-          />
-          <Button
-            href="https://medium.com/@linustech"
-            label="Medium"
-            variant="ghost"
-            newTab={true}
-            icon="medium"
-            className="w-40"
-          />
-        </div>
-      </div>
-
-      <div class="space-y-4">
-        <div class="rounded-lg border border-black/10 bg-white/70 p-5 shadow-2xl shadow-stone-400/20">
-          <p class="premium-kicker">Primary Build</p>
-          <p class="summary-title mt-3">Numerinus</p>
-          <p class="mt-3 text-sm leading-relaxed text-[#5f5f66]">
-            .NET numerical computing libraries shaped around correctness, adoption, and practical developer ergonomics.
-          </p>
-        </div>
-        <div class="terminal-window shimmer-border">
-          <p class="typing-line blink-cursor">$ building --now "Numerinus"</p>
-          <p class="mt-2 font-mono text-xs text-gold/80">✓ architecture compiled</p>
-          <p class="mt-1 font-mono text-xs text-gold/80">✓ performance benchmarks passing</p>
-          <p class="mt-1 font-mono text-xs text-gold/70">▶ product usability — <span class="text-[#66666d]">in progress</span></p>
-        </div>
-
-        <div class="rounded-lg border border-black/10 bg-white/55 p-5 shadow-xl shadow-stone-400/20">
-          <p class="mb-4 text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-gold/90">Profile Highlights</p>
-          <ul class="space-y-3 text-sm leading-relaxed text-[#5f5f66]">
-            <li class="flex gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400/60"></span>
-              <span>Led delivery of enterprise SaaS platforms across education, finance, and cloud domains, owning full SDLC from architecture to CI/CD release.</span>
-            </li>
-            <li class="flex gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400/60"></span>
-              <span><span class="text-ink">Performance gains</span> delivered on critical features via microservice extraction, multithreading, and query optimisation.</span>
-            </li>
-            <li class="flex gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400/60"></span>
-              <span>Implemented enterprise security across SSO, MFA, RBAC, OAuth 2.0, and machine fingerprinting.</span>
-            </li>
-            <li class="flex gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400/60"></span>
-              <span>Designed and shipped  <a
-                  href="https://numerinus.dev/"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="text-gold/90 hover:text-gold"
-                >
-                  Numerinus
-                </a> end-to-end — finance library, SaaS licensing, payment gateway, telemetry SDK, and an RAG AI agent.</span>
-            </li>
-            <li class="flex gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400/60"></span>
-              <span>Architected large-scale data migration pipelines and NuGet libraries adopted across internal platforms.</span>
-            </li>
-            <li class="flex gap-2.5">
-              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-yellow-400/60"></span>
-              <span>Mentors developers, drives agile ceremonies, and bridges ambiguity between business requirements and engineering execution.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="optimize-for" class="mt-10 glass-card p-7 md:p-9">
-    <h2 class="section-title">What I Optimize For</h2>
-    <ul class="premium-list mt-5">
-      <li><span class="text-ink">Architecture clarity:</span> systems that teams can reason about and evolve safely.</li>
-      <li><span class="text-ink">Execution quality:</span> pragmatic delivery with reliability, observability, and speed.</li>
-      <li><span class="text-ink">Developer experience:</span> APIs and workflows that reduce friction and increase confidence.</li>
-      <li><span class="text-ink">Business alignment:</span> technical decisions mapped to measurable product outcomes.</li>
-    </ul>
-  </section>
-
-  <section id="technical-skills" class="mt-10 glass-card p-7 md:p-10">
-    <div class="flex flex-col gap-4 border-b border-black/10 pb-6 md:flex-row md:items-end md:justify-between">
-      <div class="max-w-2xl">
-        <p class="font-mono text-[0.7rem] uppercase tracking-[0.18em] text-[#66666d]">Capability stack</p>
-        <h2 class="section-title mt-2">Technical Skills</h2>
-        <p class="mt-3 text-sm leading-relaxed text-[#66666d] md:text-[0.95rem]">
-          A concise map of the technologies, platforms, and patterns I use to design, build, secure, and ship
-          production systems.
-        </p>
-      </div>
-      <p class="shrink-0 font-mono text-xs text-[#66666d] md:text-right">
-        <span class="text-gold/80">{String(skillGroups.length).padStart(2, "0")}</span>
-        <span class="text-[#66666d]"> / </span>
-        <span class="text-[#66666d]">domains</span>
+<SiteLayout>
+  <section id="home" class="pb-16 pt-16 md:pb-24 md:pt-24" aria-labelledby="hero-title">
+    <p class="rise-in font-mono text-xs uppercase tracking-[0.2em] text-yellow-400">
+      Senior Software Engineer &middot; Technical Lead
+    </p>
+    <h1
+      id="hero-title"
+      class="rise-in rise-in-2 mt-5 max-w-4xl font-sans text-4xl font-semibold leading-[1.1] tracking-tight text-white md:text-6xl"
+    >
+      Engineering scalable software systems. Leading delivery from architecture to production.
+    </h1>
+    <div class="rise-in rise-in-3 mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-slate-300">
+      <p>
+        I am a Senior Software Engineer and Technical Lead specializing in .NET, distributed systems, cloud-native
+        applications, and modern web platforms.
+      </p>
+      <p>
+        I design backend architectures, build reliable APIs, optimize data-intensive workloads, and lead engineering
+        execution across the full software development lifecycle.
+      </p>
+      <p>
+        My work combines hands-on engineering, architectural decision-making, technical leadership, and product thinking.
       </p>
     </div>
+    <div class="rise-in rise-in-3 mt-10 flex flex-wrap gap-3">
+      <Button href="#case-studies" label="View Engineering Work" variant="primary" />
+      <Button href={site.cv} label="Download CV" variant="outline" newTab={true} icon="download" />
+      <Button href="#contact" label="Contact Me" variant="outline" />
+    </div>
 
-    <dl class="mt-8 grid gap-4 sm:grid-cols-2 lg:gap-5">
-      {
-        skillGroups.map((group, idx) => (
-          <div class="group relative overflow-hidden rounded-lg border border-black/10 bg-white/55 p-5 shadow-xl shadow-stone-400/20 transition hover:border-yellow-400/25 hover:bg-white/75">
-            <img
-              src={group.bg}
-              alt=""
-              width="400"
-              height="240"
-              class="pointer-events-none absolute inset-0 z-0 h-full w-full object-contain object-right p-1 opacity-[0.82] brightness-125 saturate-110 transition-opacity duration-300 group-hover:opacity-[0.95] md:opacity-[0.72] md:group-hover:opacity-[0.9]"
-              loading="lazy"
-              decoding="async"
-            />
-            <div
-              class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-r from-[#fffdf8] from-[18%] via-[#fffdf8]/70 via-[48%] to-transparent"
-              aria-hidden="true"
-            />
-            <span
-              class="pointer-events-none absolute left-0 top-5 z-[2] h-12 w-0.5 bg-gradient-to-b from-yellow-400/90 to-yellow-300/20 opacity-90 transition group-hover:from-[#8A5A00] group-hover:to-yellow-300/30"
-              aria-hidden="true"
-            />
-            <div class="relative z-[3] pl-3">
-              <dt class="flex items-baseline justify-between gap-3">
-                <span class="font-mono text-sm font-semibold uppercase tracking-[0.14em] text-gold/90 md:text-base">
-                  {group.label}
-                </span>
-                <span class="font-mono text-xs text-[#66666d] tabular-nums md:text-sm">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-              </dt>
-              <dd class="mt-3 text-sm leading-relaxed text-[#5f5f66] md:text-[0.95rem]">
-                <span class="sr-only">{group.items.join(", ")}</span>
-                <span aria-hidden="true" class="flex flex-wrap gap-x-1.5 gap-y-2">
-                  {group.items.map((item, i) => (
-                    <>
-                      {i > 0 ? (
-                        <span class="select-none text-[#66666d]" aria-hidden="true">
-                          -
-                        </span>
-                      ) : null}
-                      <span class="text-[#44444b]">{item}</span>
-                    </>
-                  ))}
-                </span>
-              </dd>
-            </div>
-          </div>
-        ))
-      }
+    <dl class="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 text-sm sm:grid-cols-3">
+      <div class="bg-[#0f1520] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-slate-400">Location</dt>
+        <dd class="mt-1 text-slate-100">{site.location}</dd>
+      </div>
+      <div class="bg-[#0f1520] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-slate-400">Availability</dt>
+        <dd class="mt-1 text-slate-100">Open to international opportunities</dd>
+        <dd class="mt-1 text-slate-400">Relocation subject to securing an employment offer.</dd>
+      </div>
+      <div class="bg-[#0f1520] p-5">
+        <dt class="font-mono text-xs uppercase tracking-widest text-slate-400">Find me</dt>
+        <dd class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
+          <a class="text-yellow-300 underline-offset-4 hover:underline" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="text-yellow-300 underline-offset-4 hover:underline" href={links.github} target="_blank" rel="noreferrer">GitHub</a>
+          <a class="text-yellow-300 underline-offset-4 hover:underline" href={`mailto:${links.email}`}>Email</a>
+        </dd>
+      </div>
     </dl>
   </section>
 
-  <section id="contact" class="mt-10 glass-card p-7 md:p-9">
-    <p class="premium-kicker">Contact</p>
-    <h2 class="section-title mt-3">Let&apos;s connect</h2>
-    <div class="mt-5 grid gap-3 sm:grid-cols-2">
-      <a
-        href="mailto:chawaresunil1987@gmail.com"
-        class="rounded-lg border border-black/10 bg-white/[0.028] px-4 py-3 font-mono text-sm text-ink transition hover:border-yellow-400/35 hover:text-gold"
-      >
-        chawaresunil1987@gmail.com
-      </a>
-      <a
-        href="tel:+919860097922"
-        class="rounded-lg border border-black/10 bg-white/[0.028] px-4 py-3 font-mono text-sm text-ink transition hover:border-yellow-400/35 hover:text-gold"
-      >
-        +91 9860097922
-      </a>
+  <Section id="strengths" kicker="Engineering strengths" title="What I take ownership of">
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {strengths.map((s) => (
+        <li class="rounded-xl border border-white/10 bg-[#0f1520] p-6">
+          <h3 class="font-sans text-base font-semibold text-white">{s.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">{s.body}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section
+    id="case-studies"
+    kicker="Engineering case studies"
+    title="Systems I designed, built or led"
+    intro="Company projects, personal projects and one architecture proposal are labelled separately. Employer-specific internals are intentionally omitted."
+  >
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {caseStudies.map((s) => <CaseStudyCard study={s} />)}
+    </ul>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <Button href="/case-studies" label="All case studies" variant="outline" />
+      <Button href="/lab" label="Open-source and experiments" variant="outline" />
     </div>
-  </section>
+  </Section>
 
+  <Section id="experience" kicker="Professional experience" title="Recent roles and what I did in them">
+    <ol class="space-y-4">
+      {highlights.map((r) => (
+        <li class="rounded-xl border border-white/10 bg-[#0f1520] p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-2">
+            <h3 class="font-sans text-lg font-semibold text-white">{r.title}</h3>
+            <p class="font-mono text-xs text-slate-400">{r.period}</p>
+          </div>
+          <p class="mt-1 text-sm text-yellow-300">{r.company}</p>
+          <p class="mt-2 text-sm text-slate-400">{r.context}</p>
+          <ul class="mt-4 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-300">
+            {[...r.responsibilities, ...r.contributions.slice(0, 2), ...(r.achievements ?? [])].map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </Section>
 
-</MainLayout>
+  <Section
+    id="expertise"
+    kicker="Technical expertise"
+    title="Tools I use to build systems"
+    intro="Solid chips mean used in delivered systems. Dashed chips mean applied in projects or experiments."
+  >
+    <div class="grid gap-4 md:grid-cols-2">
+      {expertiseGroups.map((g) => (
+        <div class="rounded-xl border border-white/10 bg-[#0f1520] p-6">
+          <h3 class="font-sans text-base font-semibold text-white">{g.title}</h3>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {g.skills.map((s) => (
+              <li
+                class={
+                  s.level === "production"
+                    ? "rounded-md border border-white/15 bg-white/5 px-2 py-1 text-xs text-slate-100"
+                    : "rounded-md border border-dashed border-white/20 px-2 py-1 text-xs text-slate-400"
+                }
+              >
+                {s.name}
+                <span class="sr-only"> ({s.level})</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <Section id="writing" kicker="Latest technical articles" title="Writing">
+    <ul class="divide-y divide-white/10 rounded-xl border border-white/10 bg-[#0f1520]">
+      {latest.map((a) => (
+        <li class="p-6">
+          <p class="font-mono text-xs text-slate-400">{a.date}</p>
+          <h3 class="mt-1 font-sans text-base font-semibold text-white">
+            <a href={a.href} target="_blank" rel="noreferrer" class="hover:text-yellow-300">
+              {a.title}
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </h3>
+          <p class="mt-1 text-sm text-slate-300">{a.description}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-6">
+      <Button href="/archive" label="All articles" variant="outline" />
+    </div>
+  </Section>
+
+  <Section id="contact" kicker="Contact" title="Let's talk about your engineering challenges">
+    <div class="rounded-xl border border-white/10 bg-[#0f1520] p-8">
+      <p class="max-w-2xl text-slate-300">
+        Based in {site.location}. Open to international opportunities, with relocation subject to securing an employment
+        offer.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <Button href={`mailto:${links.email}`} label="Email me" variant="primary" />
+        <Button href={links.linkedin} label="LinkedIn" variant="outline" newTab={true} />
+        <Button href={links.github} label="GitHub" variant="outline" newTab={true} />
+        <Button href={site.cv} label="Download CV" variant="outline" newTab={true} icon="download" />
+      </div>
+    </div>
+  </Section>
+</SiteLayout>
