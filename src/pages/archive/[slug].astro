@@ -31,6 +31,13 @@ const { Content } = await render(entry);
     <p class="premium-kicker">{entry.data.publishedAt.toDateString()}</p>
     <h1 class="page-title mt-4 max-w-4xl">{entry.data.title}</h1>
     <p class="mt-4 max-w-3xl text-zinc-300">{entry.data.description}</p>
+    <div class="mt-6 flex items-center gap-3 border-y border-[#d7bd7c]/15 py-3">
+      <svg viewBox="0 0 40 40" class="h-9 w-9 flex-none" role="img" aria-label="Technical note icon">
+        <path d="M10 5h14l7 7v23H10z" fill="#142238" stroke="#d7bd7c" stroke-opacity=".75"/>
+        <path d="M24 5v8h7M15 20h11M15 25h11M15 30h7" stroke="#e8d39f" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <div><p class="font-mono text-[9px] tracking-[.18em] text-[#d7bd7c]">ENGINEERING NOTE</p><p class="mt-1 text-xs text-slate-500">A documented idea from the archive</p></div>
+    </div>
     <div class="mt-8 rounded-lg border border-white/10 bg-white/[0.035] p-5 md:p-7">
       <Content />
     </div>
