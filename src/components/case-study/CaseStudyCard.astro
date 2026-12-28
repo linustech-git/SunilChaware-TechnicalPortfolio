@@ -8,22 +8,23 @@ interface Props {
 const { study } = Astro.props as Props;
 ---
 
-<li class="group relative flex flex-col rounded-xl border border-white/10 bg-[#0f1520] p-6 transition hover:border-yellow-400/50">
-  <div class="flex flex-wrap items-center justify-between gap-2">
+<li class="group relative flex flex-col overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br from-[#121c2a] to-[#0d131c] p-6 transition duration-300 hover:-translate-y-1 hover:border-yellow-400/40 hover:shadow-xl hover:shadow-black/20">
+  <div aria-hidden="true" class="absolute right-0 top-0 h-24 w-24 translate-x-8 -translate-y-8 rounded-full border border-yellow-400/10 bg-yellow-400/[0.035] transition duration-300 group-hover:scale-125"></div>
+  <div class="relative flex flex-wrap items-center justify-between gap-2">
 	<span class="font-mono text-xs uppercase tracking-widest text-slate-400">{study.type}</span>
 	<span class="rounded-full border border-yellow-400/40 px-2.5 py-0.5 text-xs text-yellow-300">{study.status}</span>
   </div>
-  <h3 class="mt-3 font-sans text-lg font-semibold text-white">
+  <h3 class="relative mt-4 font-sans text-lg font-semibold leading-snug text-white">
 	<a href={`/case-studies/${study.slug}`} class="after:absolute after:inset-0 group-hover:text-yellow-300">
 	  {study.title}
 	</a>
   </h3>
-  <p class="mt-1 text-sm text-slate-400">{study.subtitle}</p>
-  <p class="mt-3 flex-1 text-sm leading-relaxed text-slate-300">{study.summary}</p>
-  <ul class="mt-4 flex flex-wrap gap-2" aria-label="Technologies">
+  <p class="relative mt-1 text-sm text-slate-400">{study.subtitle}</p>
+  <p class="relative mt-4 flex-1 text-sm leading-relaxed text-slate-300">{study.summary}</p>
+  <ul class="relative mt-5 flex flex-wrap gap-2" aria-label="Technologies">
 	{study.tags.slice(0, 4).map((t) => (
 	  <li class="rounded-md bg-white/5 px-2 py-1 text-xs text-slate-300">{t}</li>
 	))}
   </ul>
-  <p class="mt-4 text-sm font-medium text-yellow-300">Read case study<span aria-hidden="true"> &rarr;</span></p>
+  <p class="relative mt-5 border-t border-white/[0.08] pt-4 text-sm font-semibold text-yellow-300">Read case study<span aria-hidden="true"> &rarr;</span></p>
 </li>
