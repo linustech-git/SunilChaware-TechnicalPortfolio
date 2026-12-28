@@ -41,14 +41,19 @@ const jsonLd = {
 };
 
 const nav = [
-  { label: "Strengths", href: "/#strengths" },
-  { label: "Case studies", href: "/#case-studies" },
-  { label: "Experience", href: "/experience" },
-  { label: "Architecture", href: "/architecture" },
-  { label: "Expertise", href: "/#expertise" },
-  { label: "Writing", href: "/#writing" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Strengths", href: "/#strengths", section: "home" },
+  { label: "Case studies", href: "/#case-studies", section: "cases" },
+  { label: "Experience", href: "/experience", section: "experience" },
+  { label: "Architecture", href: "/architecture", section: "architecture" },
+  { label: "Expertise", href: "/#expertise", section: "home" },
+  { label: "Writing", href: "/#writing", section: "home" },
+  { label: "Contact", href: "/#contact", section: "home" },
 ];
+const isActive = (section: string) =>
+  section === "experience" ? path === "/experience" :
+  section === "architecture" ? path === "/architecture" :
+  section === "cases" ? path.startsWith("/case-studies") :
+  path === "/";
 ---
 
 <!doctype html>
@@ -151,28 +156,35 @@ const nav = [
 	>
 	  Skip to content
 	</a>
-	<header class="sticky top-0 z-30 border-b border-white/10 bg-[#050b16]/90 backdrop-blur">
-	  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-		<a href="/" class="font-semibold tracking-tight text-[#e5c77f] hover:text-white">
-		  Sunil Chaware
+	<header class="site-header sticky top-0 z-30">
+	  <div class="site-nav-shell mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 md:px-8">
+		<a href="/" class="site-brand" aria-label="Sunil Chaware — home">
+		  <span class="site-brand-mark" aria-hidden="true">SC</span>
+		  <span class="site-brand-copy"><strong>Sunil Chaware</strong><small>ENGINEERING &amp; ARCHITECTURE</small></span>
 		</a>
-		<nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
+		<nav aria-label="Primary" class="site-nav-links hidden items-center md:flex">
 		  {nav.map((item) => (
-			<a href={item.href} class="rounded-md px-3 py-2 text-sm text-slate-300 transition hover:text-[#e5c77f]">
-			  {item.label}
+			<a href={item.href} class:list={["site-nav-link", { "is-active": isActive(item.section) }]} aria-current={isActive(item.section) ? "page" : undefined}>
+			  <span>{item.label}</span>
+			  {isActive(item.section) && <i aria-hidden="true"></i>}
 			</a>
 		  ))}
 		</nav>
-		<details class="relative md:hidden">
-		  <summary class="flex h-10 cursor-pointer list-none items-center rounded-lg border border-white/20 px-3 text-sm text-slate-100">
-			Menu
+		<details class="site-mobile-menu relative md:hidden">
+		  <summary class="site-menu-trigger" aria-label="Open navigation menu">
+			<span class="site-menu-trigger-label">MENU</span>
+			<span class="site-menu-icon" aria-hidden="true"><i></i><i></i></span>
 		  </summary>
-		  <nav aria-label="Mobile" class="absolute right-0 mt-2 w-48 rounded-lg border border-white/10 bg-[#0c1727] p-2 shadow-xl">
-			{nav.map((item) => (
-			  <a href={item.href} class="block rounded-md px-3 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-yellow-300">
-				{item.label}
+		  <nav aria-label="Mobile" class="site-mobile-panel">
+			<div class="site-mobile-panel-head"><span>EXPLORE</span><span>SC <i></i></span></div>
+			{nav.map((item, index) => (
+			  <a href={item.href} class:list={["site-mobile-link", { "is-active": isActive(item.section) }]} aria-current={isActive(item.section) ? "page" : undefined}>
+				<span class="site-mobile-index">{String(index + 1).padStart(2, "0")}</span>
+				<span>{item.label}</span>
+				<span class="site-mobile-arrow" aria-hidden="true">↗</span>
 			  </a>
 			))}
+			<div class="site-mobile-panel-foot"><span>BUILD WITH INTENT.</span><span>PUNE · INDIA</span></div>
 		  </nav>
 		</details>
 	  </div>
