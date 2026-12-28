@@ -75,19 +75,19 @@ const nav = [
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:image" content={ogImage} />
 	<meta name="twitter:image:alt" content={ogImageAlt} />
-	<meta name="theme-color" content="#0b0f14" />
+	<meta name="theme-color" content="#050b16" />
 	<link rel="icon" type="image/png" href="/favicon.png" />
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 	<link
-	  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+	  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:wght@500;600;700&display=swap"
 	  rel="stylesheet"
 	/>
 	<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 	<style is:global>
 	  body.site-dark {
-		background: #0b0f14;
-		color: #cbd5e1;
+		background: #050b16;
+		color: #d5d9e1;
 	  }
 	  body.site-dark :focus-visible {
 		outline: 2px solid #facc15;
@@ -114,14 +114,14 @@ const nav = [
 	>
 	  Skip to content
 	</a>
-	<header class="sticky top-0 z-30 border-b border-white/10 bg-[#0b0f14]/90 backdrop-blur">
+	<header class="sticky top-0 z-30 border-b border-white/10 bg-[#050b16]/90 backdrop-blur">
 	  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 md:px-8">
-		<a href="/" class="font-semibold tracking-tight text-white hover:text-yellow-300">
+		<a href="/" class="font-semibold tracking-tight text-[#e5c77f] hover:text-white">
 		  Sunil Chaware
 		</a>
 		<nav aria-label="Primary" class="hidden items-center gap-1 md:flex">
 		  {nav.map((item) => (
-			<a href={item.href} class="rounded-md px-3 py-2 text-sm text-slate-300 transition hover:text-yellow-300">
+			<a href={item.href} class="rounded-md px-3 py-2 text-sm text-slate-300 transition hover:text-[#e5c77f]">
 			  {item.label}
 			</a>
 		  ))}
@@ -130,7 +130,7 @@ const nav = [
 		  <summary class="flex h-10 cursor-pointer list-none items-center rounded-lg border border-white/20 px-3 text-sm text-slate-100">
 			Menu
 		  </summary>
-		  <nav aria-label="Mobile" class="absolute right-0 mt-2 w-48 rounded-lg border border-white/10 bg-[#111823] p-2 shadow-xl">
+		  <nav aria-label="Mobile" class="absolute right-0 mt-2 w-48 rounded-lg border border-white/10 bg-[#0c1727] p-2 shadow-xl">
 			{nav.map((item) => (
 			  <a href={item.href} class="block rounded-md px-3 py-2 text-sm text-slate-200 hover:bg-white/5 hover:text-yellow-300">
 				{item.label}

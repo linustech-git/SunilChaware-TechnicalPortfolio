@@ -9,11 +9,11 @@ interface Props {
 const { id, kicker, title, intro } = Astro.props as Props;
 ---
 
-<section id={id} aria-labelledby={`${id}-title`} class="scroll-mt-24 border-t border-white/10 py-16 md:py-20">
+<section id={id} aria-labelledby={`${id}-title`} class="scroll-mt-24 border-t border-[#b99a54]/20 py-16 md:py-20">
   <div class="mb-10 max-w-3xl">
-	<p class="font-mono text-xs uppercase tracking-[0.2em] text-yellow-400">{kicker}</p>
-	<h2 id={`${id}-title`} class="mt-3 font-sans text-2xl font-semibold tracking-tight text-white md:text-3xl">{title}</h2>
-	{intro && <p class="mt-4 text-base leading-relaxed text-slate-300">{intro}</p>}
+	<p class="font-mono text-xs uppercase tracking-[0.2em] text-[#d7bd7c]">{kicker}</p>
+	<h2 id={`${id}-title`} class="mt-3 font-serif text-3xl font-medium tracking-tight text-[#f2eee4] md:text-4xl">{title}</h2>
+	{intro && <p class="mt-4 text-base leading-relaxed text-[#aeb8c7]">{intro}</p>}
   </div>
   <slot />
 </section>
