@@ -25,10 +25,12 @@ const toc = [
         <title id="workspace-flow-title">Idea, architecture, engineering and delivery connected in a product lifecycle</title>
         <defs><linearGradient id="workspaceGold" x1="0" x2="1"><stop stop-color="#8d713c"/><stop offset="1" stop-color="#e7cb87"/></linearGradient></defs>
         <path d="M82 57 H678" stroke="#6b7890" stroke-opacity=".5" stroke-width="2" stroke-dasharray="5 7"/>
-        {#each [82,280,478,678] as x}
-          <circle cx={x} cy="57" r="29" fill="#142238" stroke="url(#workspaceGold)" stroke-width="1.5"/>
-          <circle cx={x} cy="57" r="22" fill="none" stroke="#d7bd7c" stroke-opacity=".2"/>
-        {/each}
+        {[82, 280, 478, 678].map((x) => (
+          <g>
+            <circle cx={x} cy="57" r="29" fill="#142238" stroke="url(#workspaceGold)" stroke-width="1.5" />
+            <circle cx={x} cy="57" r="22" fill="none" stroke="#d7bd7c" stroke-opacity=".2" />
+          </g>
+        ))}
         <path d="M72 57h20M82 47v20M270 57h20M280 47v20M468 57h20M478 47v20M668 57h20M678 47v20" stroke="#e7cb87" stroke-width="1.5" stroke-linecap="round"/>
         <g fill="#e8d39f" font-family="monospace" font-size="10" text-anchor="middle"><text x="82" y="111">IDEA</text><text x="280" y="111">ARCHITECTURE</text><text x="478" y="111">ENGINEERING</text><text x="678" y="111">DELIVERY</text></g>
         <g fill="#8f9caf" font-family="monospace" font-size="8" text-anchor="middle"><text x="82" y="126">DEFINE</text><text x="280" y="126">DESIGN</text><text x="478" y="126">BUILD</text><text x="678" y="126">SHIP</text></g>
