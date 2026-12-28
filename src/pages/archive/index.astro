@@ -55,6 +55,15 @@ const mediumArticles = [
     <p class="premium-kicker">Writing and Notes</p>
     <h1 class="page-title mt-4">Archive</h1>
     <p class="mt-4 max-w-3xl text-slate-300">A chronological index of technical whitepapers, patterns, and operational insights.</p>
+    <div class="mt-7 flex flex-wrap items-center gap-3 rounded-xl border border-[#d7bd7c]/20 bg-[#091321]/80 px-4 py-4">
+      <svg viewBox="0 0 54 54" class="h-12 w-12 flex-none" role="img" aria-label="Archive and publication timeline icon">
+        <rect x="8" y="8" width="38" height="38" rx="8" fill="#142238" stroke="#d7bd7c" stroke-opacity=".65"/>
+        <path d="M17 19h20M17 26h20M17 33h13" stroke="#e8d39f" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="38" cy="38" r="5" fill="#d7bd7c"/>
+      </svg>
+      <div class="min-w-0 flex-1"><p class="font-mono text-[9px] tracking-[.2em] text-[#d7bd7c]">FIELD NOTES &amp; PUBLICATIONS</p><p class="mt-1 text-sm text-slate-300">Ideas captured, systems explored, lessons documented.</p></div>
+      <span class="font-mono text-[9px] text-slate-500">KNOWLEDGE LOG</span>
+    </div>
 
     <ul class="mt-6 space-y-4">
       {entries.map((entry, idx) => (
