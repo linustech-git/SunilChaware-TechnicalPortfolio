@@ -9,15 +9,13 @@ const { study } = Astro.props as Props;
 ---
 
 <li class="group relative flex flex-col overflow-hidden rounded-xl border border-[#b99a54]/25 bg-gradient-to-br from-[#101b2b] to-[#070e19] p-6 transition duration-300 hover:-translate-y-1 hover:border-[#d7bd7c]/70 hover:shadow-xl hover:shadow-black/20">
-  <div aria-hidden="true" class="absolute right-0 top-0 h-24 w-24 translate-x-8 -translate-y-8 rounded-full border border-yellow-400/10 bg-yellow-400/[0.035] transition duration-300 group-hover:scale-125"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute right-0 top-0 h-24 w-24 translate-x-8 -translate-y-8 rounded-full border border-yellow-400/10 bg-yellow-400/[0.035] transition duration-300 group-hover:scale-125"></div>
   <div class="relative flex flex-wrap items-center justify-between gap-2">
 	<span class="font-mono text-xs uppercase tracking-widest text-[#aeb8c7]">{study.type}</span>
 	<span class="rounded-full border border-[#b99a54]/45 px-2.5 py-0.5 text-xs text-[#e5c77f]">{study.status}</span>
   </div>
-  <h3 class="relative mt-4 font-serif text-xl font-semibold leading-snug text-[#f2eee4]">
-	<a href={`/case-studies/${study.slug}`} class="after:absolute after:inset-0 group-hover:text-[#e5c77f]">
-	  {study.title}
-	</a>
+  <h3 class="relative mt-4 font-serif text-xl font-semibold leading-snug text-[#f2eee4] group-hover:text-[#e5c77f]">
+	{study.title}
   </h3>
   <p class="relative mt-1 text-sm text-slate-400">{study.subtitle}</p>
   <p class="relative mt-4 flex-1 text-sm leading-relaxed text-[#cbd3df]">{study.summary}</p>
@@ -26,5 +24,6 @@ const { study } = Astro.props as Props;
 	  <li class="rounded-md bg-white/[0.04] px-2 py-1 text-xs text-slate-300">{t}</li>
 	))}
   </ul>
-  <p class="relative mt-5 border-t border-white/[0.08] pt-4 text-sm font-semibold text-yellow-300">Read case study<span aria-hidden="true"> &rarr;</span></p>
+  <p class="relative mt-5 border-t border-white/[0.08] pt-4 text-sm font-semibold text-[#e5c77f]">Read case study<span aria-hidden="true"> &rarr;</span></p>
+  <a href={`/case-studies/${study.slug}`} class="absolute inset-0 z-10 rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#e5c77f]" aria-label={`Read ${study.title} case study`}><span class="sr-only">Read {study.title} case study</span></a>
 </li>
