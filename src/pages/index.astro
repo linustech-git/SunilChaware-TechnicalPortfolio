@@ -44,54 +44,65 @@ const expertiseGroups = skillGroups.filter((g) =>
 ---
 
 <SiteLayout>
-  <section id="home" class="pb-16 pt-16 md:pb-24 md:pt-24" aria-labelledby="hero-title">
-    <p class="rise-in font-mono text-xs uppercase tracking-[0.2em] text-yellow-400">
-      Senior Software Engineer &middot; Technical Lead
-    </p>
-    <h1
-      id="hero-title"
-      class="rise-in rise-in-2 mt-5 max-w-4xl font-sans text-4xl font-semibold leading-[1.1] tracking-tight text-white md:text-6xl"
-    >
-      Engineering scalable software systems. Leading delivery from architecture to production.
-    </h1>
-    <div class="rise-in rise-in-3 mt-8 max-w-3xl space-y-4 text-lg leading-relaxed text-slate-300">
-      <p>
-        I am a Senior Software Engineer and Technical Lead specializing in .NET, distributed systems, cloud-native
-        applications, and modern web platforms.
-      </p>
-      <p>
-        I design backend architectures, build reliable APIs, optimize data-intensive workloads, and lead engineering
-        execution across the full software development lifecycle.
-      </p>
-      <p>
-        My work combines hands-on engineering, architectural decision-making, technical leadership, and product thinking.
-      </p>
-    </div>
-    <div class="rise-in rise-in-3 mt-10 flex flex-wrap gap-3">
-      <Button href="#case-studies" label="View Engineering Work" variant="primary" />
-      <Button href={site.cv} label="Download CV" variant="outline" newTab={true} icon="download" />
-      <Button href="#contact" label="Contact Me" variant="outline" />
-    </div>
+  <section id="home" class="relative isolate overflow-hidden border-b border-white/10 pb-16 pt-16 md:pb-24 md:pt-24" aria-labelledby="hero-title">
+    <div aria-hidden="true" class="pointer-events-none absolute -right-28 -top-20 -z-10 h-96 w-96 rounded-full bg-yellow-400/[0.07] blur-3xl"></div>
+    <div class="grid items-center gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,0.65fr)] lg:gap-16">
+      <div>
+        <p class="rise-in inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-yellow-400">
+          <span class="h-px w-8 bg-yellow-400"></span>
+          Senior Software Engineer <span class="text-slate-500">&middot;</span> Technical Lead
+        </p>
+        <h1
+          id="hero-title"
+          class="rise-in rise-in-2 mt-6 max-w-4xl font-sans text-4xl font-semibold leading-[1.08] tracking-tight text-white md:text-6xl"
+        >
+          I turn complex engineering problems into <span class="text-yellow-300">systems that scale.</span>
+        </h1>
+        <p class="rise-in rise-in-3 mt-7 max-w-2xl text-lg leading-relaxed text-slate-300 md:text-xl">
+          I design and build enterprise software, distributed systems and cloud-enabled applications — combining hands-on
+          .NET engineering with architecture, performance work and technical leadership.
+        </p>
+        <div class="rise-in rise-in-3 mt-9 flex flex-wrap gap-3">
+          <Button href="#case-studies" label="Explore engineering work" variant="primary" />
+          <Button href={site.cv} label="Download CV" variant="outline" newTab={true} icon="download" />
+        </div>
+        <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-white/10 pt-6 text-sm text-slate-400">
+          <span class="inline-flex items-center gap-2"><span class="h-1.5 w-1.5 rounded-full bg-yellow-400"></span>{site.location}</span>
+          <a class="transition hover:text-yellow-300" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="transition hover:text-yellow-300" href={links.github} target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="transition hover:text-yellow-300" href={`mailto:${links.email}`}>Email</a>
+        </div>
+      </div>
 
-    <dl class="mt-12 grid gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 text-sm sm:grid-cols-3">
-      <div class="bg-[#0f1520] p-5">
-        <dt class="font-mono text-xs uppercase tracking-widest text-slate-400">Location</dt>
-        <dd class="mt-1 text-slate-100">{site.location}</dd>
-      </div>
-      <div class="bg-[#0f1520] p-5">
-        <dt class="font-mono text-xs uppercase tracking-widest text-slate-400">Availability</dt>
-        <dd class="mt-1 text-slate-100">Open to international opportunities</dd>
-        <dd class="mt-1 text-slate-400">Relocation subject to securing an employment offer.</dd>
-      </div>
-      <div class="bg-[#0f1520] p-5">
-        <dt class="font-mono text-xs uppercase tracking-widest text-slate-400">Find me</dt>
-        <dd class="mt-1 flex flex-wrap gap-x-4 gap-y-1">
-          <a class="text-yellow-300 underline-offset-4 hover:underline" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-          <a class="text-yellow-300 underline-offset-4 hover:underline" href={links.github} target="_blank" rel="noreferrer">GitHub</a>
-          <a class="text-yellow-300 underline-offset-4 hover:underline" href={`mailto:${links.email}`}>Email</a>
-        </dd>
-      </div>
-    </dl>
+      <aside class="rise-in-2 relative rounded-2xl border border-white/10 bg-gradient-to-br from-[#172131] to-[#0d131c] p-6 shadow-2xl shadow-black/20 md:p-7" aria-label="Engineering profile">
+        <div class="flex items-center justify-between gap-3 border-b border-white/10 pb-5">
+          <p class="font-mono text-[0.68rem] uppercase tracking-[0.2em] text-slate-400">Engineering profile</p>
+          <span class="rounded-full border border-yellow-400/30 bg-yellow-400/10 px-2.5 py-1 font-mono text-[0.65rem] text-yellow-300">Hands-on lead</span>
+        </div>
+        <div class="mt-6 space-y-5">
+          <div>
+            <p class="text-sm font-semibold text-white">Architecture to production</p>
+            <p class="mt-1 text-sm leading-relaxed text-slate-400">System design, API boundaries, delivery decisions and production ownership.</p>
+          </div>
+          <div class="border-t border-white/[0.08] pt-5">
+            <p class="text-sm font-semibold text-white">Backend and distributed systems</p>
+            <p class="mt-1 text-sm leading-relaxed text-slate-400">C#, .NET, microservices, data-intensive workloads and reliable integrations.</p>
+          </div>
+          <div class="border-t border-white/[0.08] pt-5">
+            <p class="text-sm font-semibold text-white">Full-stack product engineering</p>
+            <p class="mt-1 text-sm leading-relaxed text-slate-400">Angular, React, SQL Server, PostgreSQL and Azure-based solutions.</p>
+          </div>
+          <div class="border-t border-white/[0.08] pt-5">
+            <p class="text-sm font-semibold text-white">Applied AI</p>
+            <p class="mt-1 text-sm leading-relaxed text-slate-400">LLM integration, retrieval workflows and MCP-oriented capability orchestration.</p>
+          </div>
+        </div>
+        <div class="mt-7 rounded-xl border border-yellow-400/20 bg-yellow-400/[0.06] p-4">
+          <p class="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-yellow-300">Career direction</p>
+          <p class="mt-2 text-sm leading-relaxed text-slate-300">Open to international opportunities. Relocation is considered after securing an employment offer.</p>
+        </div>
+      </aside>
+    </div>
   </section>
 
   <Section id="strengths" kicker="Engineering strengths" title="What I take ownership of">
