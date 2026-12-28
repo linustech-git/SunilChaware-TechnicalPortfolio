@@ -54,16 +54,25 @@ const mediumArticles = [
   <section id="all-insights" class="glass-card p-7 md:p-9">
     <p class="premium-kicker">Writing and Notes</p>
     <h1 class="page-title mt-4">Archive</h1>
-    <p class="mt-4 max-w-3xl text-[#44444b]">A chronological index of technical whitepapers, patterns, and operational insights.</p>
+    <p class="mt-4 max-w-3xl text-slate-300">A chronological index of technical whitepapers, patterns, and operational insights.</p>
+    <div class="mt-7 flex flex-wrap items-center gap-3 rounded-xl border border-[#d7bd7c]/20 bg-[#091321]/80 px-4 py-4">
+      <svg viewBox="0 0 54 54" class="h-12 w-12 flex-none" role="img" aria-label="Archive and publication timeline icon">
+        <rect x="8" y="8" width="38" height="38" rx="8" fill="#142238" stroke="#d7bd7c" stroke-opacity=".65"/>
+        <path d="M17 19h20M17 26h20M17 33h13" stroke="#e8d39f" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="38" cy="38" r="5" fill="#d7bd7c"/>
+      </svg>
+      <div class="min-w-0 flex-1"><p class="font-mono text-[9px] tracking-[.2em] text-[#d7bd7c]">FIELD NOTES &amp; PUBLICATIONS</p><p class="mt-1 text-sm text-slate-300">Ideas captured, systems explored, lessons documented.</p></div>
+      <span class="font-mono text-[9px] text-slate-500">KNOWLEDGE LOG</span>
+    </div>
 
     <ul class="mt-6 space-y-4">
       {entries.map((entry, idx) => (
         <li>
-          <a class="group hover-expand relative block rounded-lg border border-black/10 bg-white/[0.028] p-5 shadow-xl shadow-stone-400/20 transition hover:border-yellow-400/25 hover:bg-white/[0.052]" href={`/archive/${entry.id}`}>
+          <a class="group hover-expand relative block rounded-lg border border-white/10 bg-white/[0.035] p-5 shadow-xl shadow-stone-400/20 transition hover:border-yellow-400/25 hover:bg-white/[0.052]" href={`/archive/${entry.id}`}>
             <span class="checksum-tag">rev.{String(idx + 12).padStart(3, "0")}</span>
-            <p class="text-sm text-[#5f5f66]">{entry.data.publishedAt.toLocaleDateString()}</p>
+            <p class="text-sm text-slate-400">{entry.data.publishedAt.toLocaleDateString()}</p>
             <h2 class="panel-title mt-1 group-hover:text-gold">{entry.data.title}</h2>
-            <p class="mt-1 text-sm text-[#5f5f66]">{entry.data.description}</p>
+            <p class="mt-1 text-sm text-slate-400">{entry.data.description}</p>
           </a>
         </li>
       ))}
@@ -72,13 +81,13 @@ const mediumArticles = [
 
   <section id="external-publications" class="mt-10 glass-card p-7 md:p-9">
     <details class="mt-3 group" open>
-      <summary class="hover-expand block cursor-pointer list-none rounded-lg border border-black/10 bg-white/[0.028] p-5">
+      <summary class="hover-expand block cursor-pointer list-none rounded-lg border border-white/10 bg-white/[0.035] p-5">
         <div class="flex items-start justify-between gap-3">
           <div>
             <h2 class="summary-title">Medium Writing</h2>
-            <p class="mt-2 text-[#5f5f66]">Long-form technical notes, architecture ideas, and implementation learnings.</p>
+            <p class="mt-2 text-slate-400">Long-form technical notes, architecture ideas, and implementation learnings.</p>
           </div>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="mt-1 h-5 w-5 flex-shrink-0 text-[#66666d] transition group-open:rotate-90">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="mt-1 h-5 w-5 flex-shrink-0 text-slate-500 transition group-open:rotate-90">
             <path d="m9 18 6-6-6-6" />
           </svg>
         </div>
@@ -91,10 +100,10 @@ const mediumArticles = [
               href={article.href}
               target="_blank"
               rel="noreferrer"
-              class="group hover-expand relative block rounded-lg border border-black/10 bg-white/[0.028] p-4 shadow-xl shadow-stone-400/20 transition hover:border-yellow-400/25 hover:bg-white/[0.052]"
+              class="group hover-expand relative block rounded-lg border border-white/10 bg-white/[0.035] p-4 shadow-xl shadow-stone-400/20 transition hover:border-yellow-400/25 hover:bg-white/[0.052]"
             >
               <span class="checksum-tag">{article.checksum}</span>
-              <p class="font-mono text-xs text-[#66666d]">{article.date}</p>
+              <p class="font-mono text-xs text-slate-500">{article.date}</p>
               <p class="mt-1 text-base font-semibold text-ink group-hover:text-gold">{article.title}</p>
             </a>
           </li>
